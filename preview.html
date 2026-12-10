@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free website preview | Answered</title>
+<meta name="description" content="Tell us your firm and we'll mock up your new website for free. No obligation, reply within a day.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.pv{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:70px 24px;position:relative}
+.pv:before{content:"";position:absolute;right:-10%;top:10%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(70,140,255,.16),transparent 65%);pointer-events:none}
+.pv h1{font-size:clamp(38px,5vw,62px);line-height:1.04;font-weight:800;text-transform:uppercase;margin:14px 0 18px}
+.pv .lead{color:#cfd2d6;font-size:18px;max-width:460px}
+.steps{list-style:none;margin-top:30px;display:grid;gap:16px}
+.steps li{display:flex;gap:16px;align-items:flex-start;color:#cfd2d6}
+.steps b{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:14px;box-shadow:0 0 14px rgba(70,140,255,.35)}
+.steps strong{color:#fff;display:block}
+.fcard{position:relative;background:#0a0a0b;border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:36px;box-shadow:0 0 60px rgba(70,140,255,.12)}
+.fcard h2{font-size:24px;margin:0 0 6px;text-transform:none;letter-spacing:0}
+.fcard .note{color:#9aa0a6;font-size:14px;margin-bottom:24px}
+.field{display:grid;gap:7px;margin-bottom:16px}
+.field label{font-size:13px;font-weight:600;color:#cfd2d6}
+.field label span{color:#6b7079;font-weight:400}
+.field input{font:inherit;color:#fff;background:#000;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;transition:.15s}
+.field input::placeholder{color:#555b63}
+.field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,155,255,.22)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fcard button{width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;padding:16px;margin-top:8px}
+.small{margin-top:14px;font-size:13px;color:#6b7079;text-align:center}
+@media(max-width:860px){.pv{grid-template-columns:1fr;gap:36px;padding:36px 20px}.two{grid-template-columns:1fr}.fcard{padding:26px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="/"><img src="assets/logo-512.png" alt="">Answered</a>
+  <a class="btn ghost" href="/" style="padding:9px 18px;font-size:14px">Back to site</a>
+</div></nav>
+<main class="wrap pv">
+  <div>
+    <div class="cap">Free preview · No obligation</div>
+    <h1 class="glow">See your new site <span class="blue">before you decide.</span></h1>
+    <p class="lead">Tell us your firm and we'll put together a preview of your new website, using what's already online about you.</p>
+    <ul class="steps">
+      <li><b>1</b><div><strong>You fill this in</strong>About 30 seconds.</div></li>
+      <li><b>2</b><div><strong>We build your preview</strong>Your services, areas and number, in a site that gets quote requests.</div></li>
+      <li><b>3</b><div><strong>We send it within a day</strong>Have a look. If you like it, we talk. If not, no problem.</div></li>
+    </ul>
+  </div>
+  <form class="fcard" action="https://formsubmit.co/hello@answered.online" method="POST">
+    <h2>Get your free preview</h2>
+    <p class="note">We'll only use these details to send your preview.</p>
+    <input type="hidden" name="_subject" value="New free preview request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://answered.online/thanks.html">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="two">
+      <div class="field"><label for="n">Your name</label><input id="n" name="Name" autocomplete="name" placeholder="Dave Smith" required></div>
+      <div class="field"><label for="f">Firm name</label><input id="f" name="Firm" autocomplete="organization" placeholder="Smith Heating Ltd" required></div>
+    </div>
+    <div class="field"><label for="p">Phone</label><input id="p" name="Phone" type="tel" autocomplete="tel" placeholder="07..." required></div>
+    <div class="field"><label for="e">Email <span>(optional)</span></label><input id="e" name="Email" type="email" autocomplete="email" placeholder="you@yourfirm.co.uk"></div>
+    <div class="field"><label for="w">Current website <span>(optional)</span></label><input id="w" name="Website" placeholder="yourfirm.co.uk"></div>
+    <button class="btn primary" type="submit">Send me my preview</button>
+    <p class="small">Or email <a href="mailto:hello@answered.online">hello@answered.online</a></p>
+  </form>
+</main>
+</body>
+</html>
