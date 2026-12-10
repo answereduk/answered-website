@@ -56,3 +56,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr}.hero{padding:80px 0 70px}section{padding:70px 0}}
 .mcta{display:none}
 @media(max-width:760px){.mcta{display:block;position:fixed;left:16px;right:16px;bottom:16px;text-align:center;z-index:20}footer{padding-bottom:100px}}
+.lead-form{display:grid;gap:12px;text-align:left}
+.lead-form input{font:inherit;color:#fff;background:#0a0a0b;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:15px 16px}
+.lead-form input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,155,255,.25)}
+.lead-form button{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:6px}
+section{scroll-margin-top:70px}
