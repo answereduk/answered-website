@@ -151,6 +151,20 @@ footer a{color:#fff}
  header .call span{display:none}
 }
 @media(max-width:480px){.two,.urg{grid-template-columns:1fr}}
+
+/* booking demo */
+#book .bk{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:18px}
+#book label.l{font-size:13px;font-weight:700;color:var(--steel);text-transform:none;display:block;margin-bottom:8px}
+#book .chips{display:flex;flex-wrap:wrap;gap:8px}
+#book .chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--ink)}
+#book .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#book .chips button:focus-visible{outline:3px solid var(--vis);outline-offset:2px}
+#book .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#book input{font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+#book .go{font:inherit;font-weight:800;background:var(--vis);border:0;border-radius:999px;padding:14px 20px;cursor:pointer}
+#book .go:disabled{opacity:.45;cursor:not-allowed}
+#book .done{display:none;background:#eef8f1;border:1px solid #bfe3cc;border-radius:12px;padding:16px;color:#14532d}
+@media(max-width:640px){#book .row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -158,7 +172,7 @@ footer a{color:#fff}
 
 <header><div class="w">
   <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c2.5 3.2 5 5.6 5 9a5 5 0 0 1-10 0c0-1.9.9-3.4 2.1-4.6.2 1.4 1 2.4 2.2 2.6C10.8 7.6 11 5.2 12 3Z" fill="#ffc21a"/></svg></i><span><b>Northvale</b><small>Heating &amp; Plumbing, South Manchester</small></span></a>
-  <nav><a href="#services">Services</a><a href="#prices">Prices</a><a href="#areas">Areas</a><a href="#quote">Get a quote</a></nav>
+  <nav><a href="#services">Services</a><a href="#prices">Prices</a><a href="#book">Book online</a><a href="#areas">Areas</a><a href="#quote">Get a quote</a></nav>
   <a class="call" href="tel:01614960123"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0161 496 0123</span></a>
 </div></header>
 
@@ -235,6 +249,23 @@ footer a{color:#fff}
   </div>
 </div></section>
 
+
+<section id="book"><div class="w split">
+  <div>
+    <h2>Book a routine job online</h2>
+    <p class="intro" style="margin-bottom:0">Boiler services, landlord gas safety certificates and electrical checks can be booked straight into our diary, any time of day. You'll get a confirmation and a reminder text. Anything else, use the quote form and we'll call you back.</p>
+    <p class="pnote">Demo for this example site: nothing is booked. A real client's site shows their own diary, on the days they choose.</p>
+  </div>
+  <div class="bk" aria-label="Booking demo">
+    <div><span class="l">Job</span><div class="chips" data-g="job"><button type="button">Boiler service</button><button type="button">Gas safety certificate</button><button type="button">Electrical check</button></div></div>
+    <div><span class="l">Day</span><div class="chips" data-g="day" id="bkdays"></div></div>
+    <div><span class="l">Time</span><div class="chips" data-g="time"><button type="button">8:00 to 10:00</button><button type="button">10:00 to 12:00</button><button type="button">13:00 to 15:00</button></div></div>
+    <div class="row2"><input placeholder="Your name" aria-label="Your name"><input placeholder="Postcode" aria-label="Postcode"></div>
+    <button type="button" class="go" id="bkgo" disabled>Book this slot</button>
+    <div class="done" id="bkdone" role="status"></div>
+  </div>
+</div></section>
+
 <section id="areas" class="alt"><div class="w split">
   <div>
     <h2>Areas we cover</h2>
@@ -305,5 +336,19 @@ footer a{color:#fff}
 </div></footer>
 
 <div class="dock"><a class="btn vis" href="tel:01614960123">Call</a><a class="btn wa" href="#quote">WhatsApp</a><a class="btn" style="background:var(--ink);color:#fff" href="#quote">Quote</a></div>
+<script>
+(function(){
+  var d=document.getElementById('bkdays'), t=new Date(), n=0, sel={};
+  while(n<5){ t.setDate(t.getDate()+1); var w=t.getDay(); if(w===0||w===6) continue;
+    var b=document.createElement('button'); b.type='button'; b.textContent=t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); d.appendChild(b); n++; }
+  var go=document.getElementById('bkgo'), done=document.getElementById('bkdone');
+  document.querySelectorAll('#book .chips').forEach(function(g){
+    g.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){ g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); sel[g.dataset.g]=b.textContent; go.disabled=!(sel.job&&sel.day&&sel.time); });
+    });
+  });
+  go.addEventListener('click',function(){ done.textContent='Booked: '+sel.job+', '+sel.day+', '+sel.time+'. A confirmation text is on its way (demo only, nothing was booked).'; done.style.display='block'; });
+})();
+</script>
 </body>
 </html>
