@@ -106,18 +106,26 @@ select.field option{background:#111;color:#fff}
 .made{margin-top:18px;display:none;gap:10px;flex-wrap:wrap}
 .made.show{display:flex}
 
-/* story */
-.story{height:420vh;padding:0}
-.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1140px;margin:0 auto;padding:0 24px}
-.beats{position:relative;height:280px}
-.beat{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
-.beat.on{opacity:1;transform:none}
-.beat .t{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700;margin-bottom:12px}
-.beat h3{font-size:clamp(34px,4.2vw,56px);letter-spacing:-.035em;line-height:1.02}
-.beat p{color:var(--dim);margin-top:14px;max-width:430px}
-.progress{display:flex;gap:6px;margin-top:300px}
-.progress i{height:3px;flex:1;max-width:46px;border-radius:2px;background:#24272c;transition:background .3s}
-.progress i.on{background:var(--blue);box-shadow:0 0 10px var(--glow)}
+/* story: swipe sideways */
+.story{padding:120px 0 100px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.snav{display:flex;gap:10px;margin-bottom:22px}
+.arr{width:52px;height:52px;border-radius:50%;border:0;background:var(--s2);color:#fff;font-size:20px;cursor:pointer;transition:transform .12s var(--ease),background .2s,opacity .2s}
+.arr:hover{background:rgba(255,255,255,.14)}.arr:active{transform:scale(.92)}.arr:disabled{opacity:.3;cursor:default}
+.hint{color:var(--dim);font-size:15px}
+.hint span{display:inline-block;color:var(--blue);animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.track{--pad:max(24px,calc((100vw - 1140px)/2 + 24px));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:34px var(--pad) 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(82vw,520px);scroll-snap-align:start;border-radius:28px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);padding:34px 30px 0;display:grid;grid-template-rows:auto 1fr;overflow:hidden;height:min(560px,72vh);opacity:.45;transition:opacity .4s var(--ease)}
+.slide.on{opacity:1}
+.beat .t{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700;margin-bottom:10px}
+.beat h3{font-size:clamp(28px,3vw,38px);letter-spacing:-.035em;line-height:1.04}
+.beat p{color:var(--dim);margin-top:12px;font-size:16px}
+.phone.sm{zoom:.72;margin:30px auto 0;align-self:start}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:24px}
+.dots i{height:3px;width:28px;border-radius:2px;background:#24272c;transition:background .3s,width .3s}
+.dots i.on{background:var(--blue);width:46px;box-shadow:0 0 10px var(--glow)}
 /* phone */
 .phone{justify-self:center;width:300px;height:610px;border-radius:48px;background:#050506;box-shadow:0 0 0 2px #26292e,0 0 0 9px #0c0d0f,0 50px 120px rgba(0,0,0,.9);position:relative;overflow:hidden}
 .phone:before{content:"";position:absolute;top:12px;left:50%;width:96px;height:28px;border-radius:20px;background:#000;transform:translateX(-50%);z-index:5}
@@ -147,7 +155,7 @@ select.field option{background:#111;color:#fff}
 .gsearch .r.you{opacity:.35}
 .gsearch .r.them{position:relative}
 .gsearch .r.them em{position:absolute;right:4px;top:14px;font-style:normal;background:var(--green);color:#022;font-weight:700;font-size:11px;border-radius:999px;padding:4px 9px}
-.loss{display:grid;place-items:center;text-align:center;height:100%;padding-bottom:40px}
+.loss{display:grid;justify-items:center;align-content:start;text-align:center;height:100%;padding-top:110px}
 .loss .big{font-size:80px;font-weight:700;letter-spacing:-.05em;color:var(--red);text-shadow:0 0 40px rgba(255,90,95,.45);line-height:1}
 .loss small{color:var(--dim);display:block;margin-top:10px;font-size:13px}
 .chat{display:grid;gap:9px;align-content:start}
@@ -275,12 +283,10 @@ footer a{color:var(--dim);text-decoration:none}footer a:hover{color:#fff}
  .hero .wrap,.demo .wrap,.faq{grid-template-columns:1fr;gap:40px}
  .frame{transform:none}.frame:hover{transform:none}
  .mini{height:400px}
- .story{height:460vh}
- .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:12px;padding-top:70px}
- .beats{height:190px;order:-1}
- .beat h3{font-size:30px}.beat p{margin-top:8px;font-size:15px}
- .progress{display:none}
- .stage .phone{transform:scale(.78);transform-origin:top center;height:560px;margin-bottom:-120px}
+ .snav{display:none}
+ .slide{padding:26px 22px 0}
+ .phone.sm{zoom:.62}
+ .slide{height:min(520px,70vh)}
  .get,.price,.stats,.guar,.steps{grid-template-columns:1fr}
  .get div,.get div:nth-child(even){padding:24px 0;border-left:0}
  .ba{height:560px}
@@ -339,37 +345,45 @@ footer a{color:var(--dim);text-decoration:none}footer a:hover{color:#fff}
   </div>
 </div></header>
 
-<section class="story" id="story" aria-label="What happens when you miss a call">
-  <div class="stage">
-    <div>
-      <div class="beats">
-        <div class="beat on" data-b="0"><div class="t">7:42am</div><h3>You're up a ladder.<br><span class="it">Your phone rings.</span></h3><p>A customer with no heating, on the coldest morning of the year. You can't answer.</p></div>
-        <div class="beat" data-b="1"><div class="t">7:43am</div><h3>They don't<br><span class="it">leave a voicemail.</span></h3><p>Nobody does any more. The call just shows up as missed.</p></div>
-        <div class="beat" data-b="2"><div class="t">7:44am</div><h3>They ring<br><span class="it">the next one.</span></h3><p>Back to Google, one tap on the next firm. The first one that picks up gets the job.</p></div>
-        <div class="beat" data-b="3"><div class="t">8:30am</div><h3>That job's gone.<br><span class="it">You'll never know.</span></h3><p>A boiler repair is often a few hundred pounds. A replacement is thousands.</p></div>
-        <div class="beat" data-b="4"><div class="t">7:42am, with Answered</div><h3>Same call.<br><span class="it">Different ending.</span></h3><p>A text goes out in seconds. They reply with the problem and postcode, and wait for you.</p></div>
-      </div>
-      <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="phone" aria-hidden="true">
-      <div class="scr ring on" data-s="0"><small>Mobile</small><b>Sarah, Didsbury</b><small>calling...</small><div class="av">S</div>
-        <div class="acts"><span class="no"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-1.6 0-3.1.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.8 1.1-2.6 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.1c-.2-.2-.3-.4-.3-.7s.1-.5.3-.7C3.3 8.8 7.5 7 12 7s8.7 1.8 11.7 4.7c.2.2.3.4.3.7s-.1.5-.3.7l-2.5 2.5c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.6-1.3-2.6-1.8-.3-.2-.6-.5-.6-.9V9.8C15.1 9.3 13.6 9 12 9z"/></svg></span><span class="yes"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span></div></div>
-      <div class="scr lock" data-s="1"><div class="tm">7:43</div><div class="dt">Tuesday 16 December</div>
-        <div class="notif red"><small><span>Phone</span><span>now</span></small><b>Missed call</b><br>Sarah, Didsbury</div></div>
-      <div class="scr gsearch" data-s="2"><div class="q">boiler repair near me</div>
+<section class="story" id="story" aria-label="What happens when you miss a call"><div class="wrap">
+  <div class="shead rv"><div><p class="kick">The problem</p><h2>One missed call.<br><span class="it">Five minutes.</span></h2></div>
+    <div class="snav"><button class="arr" id="sPrev" type="button" aria-label="Previous">&larr;</button><button class="arr" id="sNext" type="button" aria-label="Next">&rarr;</button></div></div>
+  <p class="hint">Swipe to see what happens next <span>&rarr;</span></p>
+</div>
+  <div class="track" id="track" tabindex="0">
+    <article class="slide" aria-roledescription="slide" aria-label="1 of 5">
+      <div class="beat"><div class="t">7:42am</div><h3>You're up a ladder.<br><span class="it">Your phone rings.</span></h3><p>A customer with no heating, on the coldest morning of the year. You can't answer.</p></div>
+      <div class="phone sm" aria-hidden="true"><div class="scr ring on" data-s="0"><small>Mobile</small><b>Sarah, Didsbury</b><small>calling...</small><div class="av">S</div>
+        <div class="acts"><span class="no"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-1.6 0-3.1.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.8 1.1-2.6 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.1c-.2-.2-.3-.4-.3-.7s.1-.5.3-.7C3.3 8.8 7.5 7 12 7s8.7 1.8 11.7 4.7c.2.2.3.4.3.7s-.1.5-.3.7l-2.5 2.5c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.6-1.3-2.6-1.8-.3-.2-.6-.5-.6-.9V9.8C15.1 9.3 13.6 9 12 9z"/></svg></span><span class="yes"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span></div></div></div>
+    </article>
+    <article class="slide" aria-roledescription="slide" aria-label="2 of 5">
+      <div class="beat"><div class="t">7:43am</div><h3>They don't<br><span class="it">leave a voicemail.</span></h3><p>Nobody does any more. The call just shows up as missed.</p></div>
+      <div class="phone sm" aria-hidden="true"><div class="scr lock on" data-s="1"><div class="tm">7:43</div><div class="dt">Tuesday 16 December</div>
+        <div class="notif red"><small><span>Phone</span><span>now</span></small><b>Missed call</b><br>Sarah, Didsbury</div></div></div>
+    </article>
+    <article class="slide" aria-roledescription="slide" aria-label="3 of 5">
+      <div class="beat"><div class="t">7:44am</div><h3>They ring<br><span class="it">the next one.</span></h3><p>Back to Google, one tap on the next firm. The first one that picks up gets the job.</p></div>
+      <div class="phone sm" aria-hidden="true"><div class="scr gsearch on" data-s="2"><div class="q">boiler repair near me</div>
         <div class="r you"><b>Your firm</b><small>Didn't pick up</small></div>
         <div class="r them"><b>The next firm on Google</b><small>Open now · 4.7 ★</small><em>Calling</em></div>
         <div class="r"><b>Another heating engineer</b><small>Open now</small></div>
-        <div class="r"><b>One more</b><small>Closes 6pm</small></div></div>
-      <div class="scr loss" data-s="3"><div><div class="big">£0</div><small>from the call you couldn't take</small></div></div>
-      <div class="scr chat" data-s="4"><div class="hd">Text message</div>
+        <div class="r"><b>One more</b><small>Closes 6pm</small></div></div></div>
+    </article>
+    <article class="slide" aria-roledescription="slide" aria-label="4 of 5">
+      <div class="beat"><div class="t">8:30am</div><h3>That job's gone.<br><span class="it">You'll never know.</span></h3><p>A boiler repair is often a few hundred pounds. A replacement is thousands.</p></div>
+      <div class="phone sm" aria-hidden="true"><div class="scr loss on" data-s="3"><div><div class="big">£0</div><small>from the call you couldn't take</small></div></div></div>
+    </article>
+    <article class="slide" aria-roledescription="slide" aria-label="5 of 5">
+      <div class="beat"><div class="t">7:42am, with Answered</div><h3>Same call.<br><span class="it">Different ending.</span></h3><p>A text goes out in seconds. They reply with the problem and postcode, and wait for you.</p></div>
+      <div class="phone sm" aria-hidden="true"><div class="scr chat on" data-s="4"><div class="hd">Text message</div>
         <div class="sys">Missed call · 7:42</div>
         <div class="bub me">Sorry I missed you, I'm on a job. What's the problem, your postcode, and how urgent is it?</div>
         <div class="bub them">No heating or hot water. M20. Today if you can, got a baby at home</div>
         <div class="bub me">Got it Sarah. I'll ring you at 10 when I'm off this job.</div>
-        <div class="saved"><b>Job kept.</b> The details landed on your phone while you worked.</div></div>
-    </div>
+        <div class="saved"><b>Job kept.</b> The details landed on your phone while you worked.</div></div></div>
+    </article>
   </div>
+  <div class="wrap"><div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
 </section>
 
 <section class="demo" id="demo"><div class="wrap">
@@ -529,17 +543,16 @@ $('#build').addEventListener('submit',function(e){
   },RM?0:450);
 });
 
-/* scroll story */
-var story=$('#story'),beats=$$('.beat',story),scrs=$$('.scr',story),bars=$$('.progress i',story),cur=-1;
-function storyUp(){
-  var r=story.getBoundingClientRect(),h=story.offsetHeight-innerHeight;
-  var p=Math.min(Math.max(-r.top/h,0),.999),i=Math.floor(p*5);
-  if(i===cur)return;cur=i;
-  beats.forEach(function(b,k){b.classList.toggle('on',k===i)});
-  scrs.forEach(function(s,k){s.classList.toggle('on',k===i)});
-  bars.forEach(function(b,k){b.classList.toggle('on',k<=i)});
-}
-addEventListener('scroll',storyUp,{passive:true});storyUp();
+/* swipe story */
+var track=$('#track'),slides=$$('.slide',track),dots=$$('#dots i'),pv=$('#sPrev'),nx=$('#sNext'),si=0;
+function setOn(i){si=i;slides.forEach(function(x,k){x.classList.toggle('on',k===i)});dots.forEach(function(x,k){x.classList.toggle('on',k===i)});pv.disabled=i===0;nx.disabled=i===slides.length-1}
+function padL(){return parseFloat(getComputedStyle(track).paddingLeft)||0}
+function near(){var x=track.scrollLeft+padL(),b=0,d=1e9;slides.forEach(function(el,k){var dd=Math.abs(el.offsetLeft-x);if(dd<d){d=dd;b=k}});if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4)b=slides.length-1;return b}
+var sq;track.addEventListener('scroll',function(){cancelAnimationFrame(sq);sq=requestAnimationFrame(function(){var b=near();if(b!==si)setOn(b)})},{passive:true});
+function go2(i){i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:slides[i].offsetLeft-padL(),behavior:RM?'auto':'smooth'})}
+pv.addEventListener('click',function(){go2(si-1)});nx.addEventListener('click',function(){go2(si+1)});
+track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go2(si+1)}if(e.key==='ArrowLeft'){e.preventDefault();go2(si-1)}});
+setOn(0);
 
 /* live demo */
 var chat=$('#dChat'),ring=$('#dRing'),go=$('#dGo'),again=$('#dReset'),timer=$('#timer'),tm=[],raf;
