@@ -1,0 +1,23 @@
+# Answered
+
+> Answered sets up websites and missed-call text-back for small plumbing, heating and electrical firms across the UK. When a firm misses a call because they're on a job, the caller gets a text within seconds asking what the problem is, their postcode and how urgent it is, and the details go to the firm's phone. Setup is £350, then £49 a month.
+
+Based in Manchester, working with trade firms anywhere in the UK, fully remotely. Contact: hello@answered.online
+
+## What's included
+- Call handling on the firm's existing number: either a missed-call text-back, or an AI assistant that answers, says it's an assistant, takes the details and texts the owner a summary. It never quotes prices.
+- A website with services, areas, reviews, tap-to-call, WhatsApp and a quote form that takes photos.
+- Online booking for routine fixed-length jobs (boiler services, gas safety certificates, electrical safety checks) on days the owner chooses.
+- Google Business Profile matched up, review request texts after each job, a WhatsApp away message, and a monthly report.
+
+## Pricing
+- [Pricing](https://answered.online/pricing.md): £350 setup (can be split £175 + £175), £49 a month, cancel anytime. The call app is billed to the firm directly, usually about £20 to £59 a month.
+
+## Pages
+- [Home](https://answered.online/): how it works, a live missed-call demo, pricing, guarantees and FAQ
+- [Free preview](https://answered.online/preview.html): request a free preview of a new website
+- [Example site](https://answered.online/example/): a made-up trade firm's site built by Answered
+
+## Guarantees
+- Live within 7 days of the go-live call, or no setup fee.
+- If the first monthly report shows no calls handled, month two is free and the firm can cancel.
