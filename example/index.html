@@ -2,290 +2,339 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Northvale Heating &amp; Plumbing | Example site by Answered</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#10171c">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#10171c;--steel:#5c6b73;--line:#d9dee0;--paper:#f5f7f7;--white:#fff;--vis:#ffc21a;--visdk:#e0a800;--ok:#1f8a4c}
+:root{--ink:#10171c;--ink2:#18222a;--steel:#5c6b73;--line:#dfe4e6;--paper:#f4f6f6;--white:#fff;--vis:#ffc21a;--vis2:#ffd451;--ok:#1f8a4c;--red:#e5484d;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
-a{color:inherit}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+.x{font-stretch:125%;font-weight:900;letter-spacing:-.025em;line-height:.96}
+h2{font-stretch:125%;font-weight:900;font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.025em;margin-bottom:14px}
+.intro{color:var(--steel);max-width:600px}
+section{padding:110px 0;scroll-margin-top:80px;position:relative}
+.alt{background:var(--paper)}
+:focus-visible{outline:3px solid var(--vis);outline-offset:3px;border-radius:6px}
 .ex{background:#000;color:#fff;font-size:13.5px;text-align:center;padding:9px 16px}
 .ex a{color:#5b9bff;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo i{width:38px;height:38px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
-.logo i svg{width:22px;height:22px}
-.logo b{font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:-.01em;line-height:1}
-.logo small{display:block;font-size:12px;color:var(--steel);font-weight:500;margin-top:3px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;text-decoration:none;border-radius:14px;padding:16px 24px;border:0;cursor:pointer;transition:transform .12s var(--ease),box-shadow .25s,background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.96)}
+.btn svg{width:18px;height:18px}
+.vis{background:var(--vis);color:var(--ink);box-shadow:0 10px 30px rgba(255,194,26,.35)}.vis:hover{background:var(--vis2)}
+.wa{background:#25d366;color:#05351a}
+.dark{background:var(--ink);color:#fff}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+/* header */
+header{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo i{width:40px;height:40px;border-radius:11px;background:var(--ink);display:grid;place-items:center}
+.logo b{font-stretch:125%;font-weight:900;font-size:21px;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;font-size:12px;color:var(--steel);margin-top:3px}
 header nav{display:flex;gap:26px;font-size:15px;color:var(--steel)}
 header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
-.call{display:inline-flex;align-items:center;gap:8px;background:var(--vis);color:var(--ink);font-weight:800;text-decoration:none;padding:11px 18px;border-radius:999px}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--vis);font-weight:800;text-decoration:none;padding:11px 18px;border-radius:999px}
 .call svg{width:18px;height:18px}
 /* hero */
-.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--vis) 0 18px,var(--ink) 18px 36px)}
-.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:92px}
-.hero h1{font-stretch:125%;font-weight:900;font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spacing:-.02em}
-.hero p{color:#c3ccd1;font-size:19px;max-width:520px;margin:22px 0 28px}
-.number{display:block;text-decoration:none;font-stretch:125%;font-weight:800;font-size:clamp(34px,4.6vw,56px);color:var(--vis);letter-spacing:-.01em;line-height:1;margin-bottom:8px}
-.numlabel{font-size:14px;color:#8f9ba2}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;text-decoration:none;border-radius:12px;padding:15px 22px;cursor:pointer;border:0}
-.btn.vis{background:var(--vis);color:var(--ink)}.btn.vis:hover{background:#ffcd45}
-.btn.wa{background:#25d366;color:#05351a}
-.btn.out{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
-.btn svg{width:18px;height:18px}
-.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:15px;color:#c3ccd1}
+.hero{background:var(--ink);color:#fff;overflow:hidden;margin-top:-74px;padding:150px 0 120px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 85% 20%,rgba(255,194,26,.18),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(91,155,255,.12),transparent 60%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(-45deg,var(--vis) 0 18px,var(--ink) 18px 36px)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative}
+.live{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;color:#c3ccd1;margin-bottom:24px}
+.live i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(46px,6.6vw,92px)}
+.hero h1{color:#fff}.hero h1 .y{color:var(--vis)}
+header:not(.solid) .logo b{color:#fff}header:not(.solid) .logo small{color:#8f9ba2}header:not(.solid) nav{color:#c3ccd1}header:not(.solid) nav a:hover{color:#fff}header:not(.solid) .logo i{background:rgba(255,255,255,.1)}
+.hero p.l{color:#c3ccd1;font-size:19px;max-width:520px;margin:24px 0 30px}
+.num{display:inline-block;text-decoration:none;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.6vw,46px);color:var(--vis);line-height:1}
+.numlabel{font-size:14px;color:#8f9ba2;margin:6px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:#c3ccd1}
 .facts span{display:flex;align-items:center;gap:7px}
 .facts svg{width:16px;height:16px;color:var(--vis)}
+.split{display:inline-block;overflow:hidden;vertical-align:top}
+.split>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.on .split>span{transform:none}
 /* phone */
-.phone{justify-self:center;width:290px;border-radius:40px;background:#000;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 2px #2a333a}
-.screen{background:#eef1f3;border-radius:30px;overflow:hidden;color:var(--ink);font-size:14px}
-.sbar{background:#fff;padding:14px 16px 10px;border-bottom:1px solid var(--line);text-align:center}
+.phone{justify-self:center;width:300px;border-radius:44px;background:#000;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 2px #2a333a;transform:rotate(3deg);transition:transform .8s var(--ease)}
+.phone:hover{transform:rotate(0)}
+.screen{background:#eef1f3;border-radius:33px;overflow:hidden;color:var(--ink);font-size:14px;height:520px;display:flex;flex-direction:column}
+.sbar{background:#fff;padding:16px 16px 10px;border-bottom:1px solid var(--line);text-align:center}
 .sbar b{display:block;font-size:15px}.sbar small{color:var(--steel)}
-.chat{padding:14px 12px 18px;display:grid;gap:10px;min-height:400px;align-content:start}
-.sys{justify-self:center;font-size:12px;color:var(--steel);background:#fff;border-radius:20px;padding:5px 12px;display:flex;gap:6px;align-items:center}
-.sys svg{width:13px;height:13px;color:#d33}
-.bub{max-width:82%;padding:10px 13px;border-radius:18px;line-height:1.4;opacity:0;transform:translateY(8px);animation:pop .45s ease forwards}
+.chat{padding:14px 12px;display:grid;gap:10px;align-content:start;flex:1}
+.sys{justify-self:center;font-size:12px;color:var(--steel);background:#fff;border-radius:20px;padding:5px 12px}
+.sys b{color:var(--red)}
+.bub{max-width:84%;padding:10px 13px;border-radius:18px;line-height:1.4;animation:pop .4s var(--ease) both}
 .them{background:#fff;justify-self:start;border-bottom-left-radius:6px}
 .me{background:var(--ink);color:#fff;justify-self:end;border-bottom-right-radius:6px}
 .bub small{display:block;font-size:11px;opacity:.55;margin-top:4px}
-.b1{animation-delay:.6s}.b2{animation-delay:1.6s}.b3{animation-delay:2.8s}.b4{animation-delay:3.8s}.sys{opacity:0;animation:pop .4s ease .2s forwards}
-@keyframes pop{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.bub,.sys{animation:none;opacity:1;transform:none}}
-.phonecap{font-size:13px;color:#8f9ba2;text-align:center;margin-top:14px}
+.dots{justify-self:end;background:var(--ink);border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.4;animation:tp 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:1;transform:translateY(-2px)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.phonecap{font-size:13px;color:#8f9ba2;text-align:center;margin-top:16px}
 /* strip */
-.strip{background:var(--vis)}
-.strip .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
-.strip p{font-weight:700}
-.strip a{font-weight:800}
-section{padding:84px 0;scroll-margin-top:80px}
-.alt{background:var(--paper)}
-h2{font-stretch:125%;font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.015em;margin-bottom:12px}
-.intro{color:var(--steel);max-width:600px;margin-bottom:40px}
-/* services */
-.svc{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
-.svc div{display:flex;gap:18px;padding:24px 8px 24px 0;border-bottom:1px solid var(--line)}
-.svc div:nth-child(odd){padding-right:32px;border-right:1px solid var(--line)}
-.svc div:nth-child(even){padding-left:32px}
-.svc svg{flex:none;width:34px;height:34px;color:var(--ink)}
-.svc h3{font-size:19px;font-weight:800;margin-bottom:3px}
+.strip{background:var(--vis);overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800}
+.strip div{display:inline-flex;gap:46px;animation:mq 30s linear infinite;padding-left:46px}
+.strip span{display:inline-flex;gap:10px;align-items:center}
+.strip a{text-decoration:underline}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* fixer */
+.fixer{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.probs button{border:0;background:#fff;border-radius:16px;padding:18px;text-align:left;font-weight:800;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .12s var(--ease),box-shadow .2s,background .2s}
+.probs button:active{transform:scale(.97)}
+.probs button small{display:block;font-weight:500;color:var(--steel);font-size:13px;margin-top:2px}
+.probs button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.probs button[aria-pressed="true"] small{color:#aab4ba}
+.ans{background:var(--ink);color:#fff;border-radius:26px;padding:34px;position:sticky;top:100px;min-height:360px;overflow:hidden}
+.ans:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--vis);opacity:.14}
+.ans .k{color:var(--vis);font-weight:800;font-size:14px}
+.ans h3{font-stretch:125%;font-weight:900;font-size:32px;line-height:1.05;margin:8px 0 12px;letter-spacing:-.02em}
+.ans p{color:#c3ccd1}
+.ans ul{list-style:none;margin:18px 0 22px;display:grid;gap:8px}
+.ans li{display:flex;gap:10px;color:#dfe5e8}
+.ans li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--vis);margin-top:9px}
+.ans .from{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.ans .from b{font-stretch:125%;font-weight:900;font-size:44px;color:var(--vis);line-height:1}
+.ans .from small{color:#8f9ba2}
+.ans .swap{animation:pop .45s var(--ease) both}
+.pnote{font-size:13px;color:var(--steel);margin-top:14px}
+/* services carousel */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.arrs{display:flex;gap:8px}
+.arrs button{width:50px;height:50px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer;transition:transform .12s var(--ease),opacity .2s}
+.arrs button:active{transform:scale(.92)}.arrs button:disabled{opacity:.25}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(24px,calc((100vw - 1160px)/2 + 24px)) 10px;scroll-padding-inline:max(24px,calc((100vw - 1160px)/2 + 24px));scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.svc{flex:0 0 min(78vw,330px);scroll-snap-align:start;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);padding:28px;display:flex;flex-direction:column;min-height:300px;transition:transform .3s var(--ease),box-shadow .3s}
+.svc:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.svc .ic{width:54px;height:54px;border-radius:16px;background:var(--paper);display:grid;place-items:center;margin-bottom:auto}
+.svc .ic svg{width:28px;height:28px}
+.svc h3{font-stretch:115%;font-weight:900;font-size:23px;margin:26px 0 6px;letter-spacing:-.01em}
 .svc p{color:var(--steel);font-size:15.5px}
-.svc em{font-style:normal;font-weight:700;color:var(--ink)}
+.svc.hot{background:var(--ink);color:#fff;box-shadow:none}.svc.hot p{color:#aab4ba}.svc.hot .ic{background:var(--vis)}
+.hint{color:var(--steel);font-size:15px;margin-top:8px}.hint span{display:inline-block;animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
-.steps li{list-style:none;position:relative;padding-top:58px}
-.steps li:before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--vis);font-weight:900;display:grid;place-items:center;font-size:18px}
-.steps h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s;margin-top:40px}
+.steps li{list-style:none;position:relative;padding-top:74px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;font-stretch:125%;font-weight:900;font-size:64px;line-height:1;color:var(--vis);-webkit-text-stroke:2px var(--ink)}
+.steps h3{font-size:21px;font-weight:800;margin-bottom:6px}
 .steps p{color:var(--steel)}
-/* prices */
-.prices{width:100%;border-collapse:collapse;font-size:16.5px}
-.prices td{padding:16px 4px;border-bottom:1px solid var(--line)}
-.prices td:last-child{text-align:right;font-weight:800;white-space:nowrap}
-.prices tr:first-child td{border-top:2px solid var(--ink)}
-.pnote{font-size:13.5px;color:var(--steel);margin-top:14px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.areas{display:flex;flex-wrap:wrap;gap:8px}
-.areas span{border:1.5px solid var(--ink);border-radius:999px;padding:7px 15px;font-size:15px;font-weight:600}
-/* proof placeholders */
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.ph>div{border:2px dashed #b9c2c7;border-radius:16px;padding:22px;color:var(--steel);font-size:15px}
+/* booking */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.bk{background:#fff;border-radius:26px;padding:28px;display:grid;gap:20px;box-shadow:0 30px 70px rgba(16,23,28,.1),0 0 0 1px var(--line)}
+.bk .l{font-size:13px;font-weight:800;color:var(--steel);display:block;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:0;font-size:15px;background:var(--paper);border-radius:12px;padding:11px 14px;cursor:pointer;transition:transform .12s var(--ease),background .2s}
+.chips button:active{transform:scale(.95)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bk .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;outline:0}
+.bk input:focus{border-color:var(--ink)}
+.bk .go{width:100%}.bk .go:disabled{opacity:.4;cursor:not-allowed}
+.done{display:none;background:#eaf7ef;border-radius:14px;padding:16px;color:#14532d;animation:pop .4s var(--ease)}
+/* areas */
+.pc{display:flex;gap:10px;margin:26px 0 14px;max-width:420px}
+.pc input{flex:1;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);font-size:17px;text-transform:uppercase;outline:0}
+.pc input:focus{border-color:var(--ink)}
+.pcres{min-height:28px;font-weight:700}
+.pcres.y{color:var(--ok)}.pcres.n{color:#b45309}
+.map{position:relative;aspect-ratio:1/1;border-radius:28px;background:var(--ink);overflow:hidden}
+.map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.map .rad{position:absolute;left:50%;top:50%;width:78%;height:78%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,194,26,.22),rgba(255,194,26,.04) 70%);box-shadow:inset 0 0 0 2px rgba(255,194,26,.5)}
+.map .hq{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:var(--vis);transform:translate(-50%,-50%);box-shadow:0 0 0 8px rgba(255,194,26,.25)}
+.map span{position:absolute;color:#dfe5e8;font-size:13px;font-weight:700;background:rgba(255,255,255,.08);padding:5px 10px;border-radius:999px;transform:translate(-50%,-50%);transition:background .3s,color .3s}
+.map span.hit{background:var(--vis);color:var(--ink)}
+/* proof */
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.ph>div{border:2px dashed #b9c2c7;border-radius:20px;padding:24px;color:var(--steel);font-size:15px}
 .ph b{display:block;color:var(--ink);margin-bottom:6px;font-size:16px}
-.stars{color:var(--visdk);letter-spacing:2px;font-size:18px;margin-bottom:8px}
+.stars{color:#e0a800;letter-spacing:2px;font-size:18px;margin-bottom:8px}
 /* quote */
 .quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-form{background:#fff;border-radius:20px;padding:30px;box-shadow:0 1px 0 var(--line),0 20px 50px rgba(16,23,28,.08);border:1px solid var(--line)}
+form{background:#fff;border-radius:26px;padding:30px;box-shadow:0 30px 70px rgba(16,23,28,.1),0 0 0 1px var(--line)}
+.prog{height:4px;border-radius:2px;background:var(--paper);margin-bottom:22px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--vis);transition:width .4s var(--ease)}
 .f{display:grid;gap:6px;margin-bottom:14px}
-.f label{font-size:14px;font-weight:700}
-.f label span{font-weight:400;color:var(--steel)}
-.f input,.f select,.f textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #c7cfd3;border-radius:10px;background:#fff;color:var(--ink);width:100%}
-.f textarea{min-height:96px;resize:vertical}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,194,26,.5)}
+.f label{font-size:14px;font-weight:700}.f label span{font-weight:400;color:var(--steel)}
+.f input,.f select,.f textarea{font-size:16px;padding:13px 14px;border:1.5px solid #c7cfd3;border-radius:12px;background:#fff;width:100%;outline:0}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,194,26,.45)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .urg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.urg label{border:1.5px solid #c7cfd3;border-radius:10px;padding:11px;text-align:center;font-weight:600;font-size:14.5px;cursor:pointer}
-.urg label{position:relative}
-.urg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.urg input:checked+span{color:var(--ink)}
+.urg label{position:relative;border:1.5px solid #c7cfd3;border-radius:12px;padding:11px;text-align:center;font-weight:600;font-size:14.5px;cursor:pointer}
+.urg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .urg label:has(input:checked){border-color:var(--ink);background:var(--vis)}
-.urg label:has(input:focus-visible){box-shadow:0 0 0 3px rgba(16,23,28,.3)}
-form .btn{width:100%;justify-content:center;font-size:17px;margin-top:6px}
-.gas{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:#8a2a1c;background:#fdeeea;border-radius:10px;padding:12px 14px}
-.done{display:none;text-align:center;padding:30px 10px}
-.done h3{font-size:22px;margin-bottom:6px}
+.drop{border:2px dashed #c7cfd3;border-radius:14px;padding:18px;text-align:center;color:var(--steel);font-size:14.5px;cursor:pointer;position:relative;transition:border-color .2s,background .2s}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop.has{border-color:var(--ok);background:#eaf7ef;color:#14532d}
+form .btn{width:100%;margin-top:6px;font-size:17px}
+.gas{display:flex;gap:10px;margin-top:16px;font-size:14px;color:#8a2a1c;background:#fdeeea;border-radius:12px;padding:12px 14px}
+.sent{display:none;text-align:center;padding:30px 10px;animation:pop .4s var(--ease)}
+.sent h3{font-size:24px;margin-bottom:6px}
 .ticks{list-style:none;display:grid;gap:12px;margin-top:22px}
 .ticks li{display:flex;gap:10px;color:var(--steel)}
 .ticks svg{flex:none;width:20px;height:20px;color:var(--ok);margin-top:3px}
 /* faq */
-details{border-bottom:1px solid var(--line);padding:18px 0}
-details:first-of-type{border-top:2px solid var(--ink)}
-summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary:after{content:"+";font-size:24px;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:var(--steel);margin-top:8px;max-width:680px}
-footer{background:var(--ink);color:#aeb8bd;padding:48px 0 34px;font-size:15px}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:800;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;line-height:1;transition:transform .25s var(--ease)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--steel);padding-bottom:20px;max-width:680px}
+/* cta + footer */
+.big{background:var(--ink);color:#fff;text-align:center;padding:130px 0;overflow:hidden}
+.big h2{font-size:clamp(44px,7vw,96px)}
+.big h2 span{color:var(--vis)}
+.big p{color:#aab4ba;margin:0 auto 30px;max-width:520px}
+footer{background:#0b1013;color:#aeb8bd;padding:48px 0 34px;font-size:15px}
 footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 footer h4{color:#fff;font-size:15px;margin-bottom:10px}
-footer .fine{grid-column:1/-1;border-top:1px solid #26313a;padding-top:20px;font-size:13px}
+footer .fine{grid-column:1/-1;border-top:1px solid #222c33;padding-top:20px;font-size:13px}
 footer a{color:#fff}
 .dock{display:none}
-:focus-visible{outline:3px solid var(--vis);outline-offset:2px}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
 @media(max-width:900px){
- header nav{display:none}
- .hero .w{grid-template-columns:1fr;padding-top:44px;padding-bottom:70px}
- .phone{width:260px}
- .svc{grid-template-columns:1fr}.svc div:nth-child(odd),.svc div:nth-child(even){padding:20px 0;border-right:0}
+ header nav{display:none}header .call span{display:none}
+ section{padding:80px 0}
+ .hero{padding:120px 0 90px}
+ .hero .w,.fixer,.two-col,.quote{grid-template-columns:1fr;gap:40px}
+ .phone{width:270px;transform:none}.screen{height:470px}
+ .ans{position:static}
  .steps,.ph{grid-template-columns:1fr}
- .split,.quote{grid-template-columns:1fr;gap:36px}
+ .arrs{display:none}
  footer .w{grid-template-columns:1fr}
- .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
- .dock a{flex:1;justify-content:center;padding:13px 8px;font-size:15px}
- body{padding-bottom:72px}
- header .call span{display:none}
+ .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line)}
+ .dock a{flex:1;padding:13px 8px;font-size:15px;border-radius:12px}
+ body{padding-bottom:78px}
 }
-@media(max-width:480px){.two,.urg{grid-template-columns:1fr}}
-
-/* booking demo */
-#book .bk{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:18px}
-#book label.l{font-size:13px;font-weight:700;color:var(--steel);text-transform:none;display:block;margin-bottom:8px}
-#book .chips{display:flex;flex-wrap:wrap;gap:8px}
-#book .chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--ink)}
-#book .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-#book .chips button:focus-visible{outline:3px solid var(--vis);outline-offset:2px}
-#book .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#book input{font:inherit;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
-#book .go{font:inherit;font-weight:800;background:var(--vis);border:0;border-radius:999px;padding:14px 20px;cursor:pointer}
-#book .go:disabled{opacity:.45;cursor:not-allowed}
-#book .done{display:none;background:#eef8f1;border:1px solid #bfe3cc;border-radius:12px;padding:16px;color:#14532d}
-@media(max-width:640px){#book .row2{grid-template-columns:1fr}}
+@media(max-width:480px){.two,.urg,.bk .row2,.probs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.split>span{transform:none}}
 </style>
 </head>
 <body>
 <div class="ex">Example website made by <a href="../">Answered</a>. Northvale isn't a real business: the name, number and details are made up.</div>
 
-<header><div class="w">
-  <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c2.5 3.2 5 5.6 5 9a5 5 0 0 1-10 0c0-1.9.9-3.4 2.1-4.6.2 1.4 1 2.4 2.2 2.6C10.8 7.6 11 5.2 12 3Z" fill="#ffc21a"/></svg></i><span><b>Northvale</b><small>Heating &amp; Plumbing, South Manchester</small></span></a>
-  <nav><a href="#services">Services</a><a href="#prices">Prices</a><a href="#book">Book online</a><a href="#areas">Areas</a><a href="#quote">Get a quote</a></nav>
+<header id="hd"><div class="w">
+  <a class="logo" href="#"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3c2.5 3.2 5 5.6 5 9a5 5 0 0 1-10 0c0-1.9.9-3.4 2.1-4.6.2 1.4 1 2.4 2.2 2.6C10.8 7.6 11 5.2 12 3Z" fill="#ffc21a"/></svg></i><span><b>Northvale</b><small>Heating &amp; Plumbing, South Manchester</small></span></a>
+  <nav><a href="#fix">What's wrong?</a><a href="#services">Services</a><a href="#book">Book online</a><a href="#areas">Areas</a><a href="#quote">Get a quote</a></nav>
   <a class="call" href="tel:01614960123"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>0161 496 0123</span></a>
 </div></header>
 
-<div class="hero"><div class="w">
+<div class="hero" id="hero"><div class="w">
   <div>
-    <h1>No heating? Leak that won't stop? We'll sort it this week.</h1>
-    <p>Gas, heating and plumbing for homes and landlords across South Manchester. If we're mid-job when you ring, you'll get a text back in seconds, so you're never left wondering.</p>
-    <a class="number" href="tel:01614960123">0161 496 0123</a>
+    <div class="live"><i></i>Taking bookings this week</div>
+    <h1 class="x"><span class="split"><span>No heating?</span></span><br><span class="split"><span style="transition-delay:.08s">Leak that won't stop?</span></span><br><span class="split"><span class="y" style="transition-delay:.15s">We'll sort it.</span></span></h1>
+    <p class="l">Gas, heating and plumbing for homes and landlords across South Manchester. If we're mid-job when you ring, you'll get a text back in seconds, so you're never left wondering.</p>
+    <a class="num" href="tel:01614960123">0161 496 0123</a>
     <div class="numlabel">Mon to Sat, 7am to 7pm. Missed calls get a text straight back.</div>
     <div class="ctas">
       <a class="btn vis" href="#quote">Get a fixed-price quote</a>
-      <a class="btn wa" href="#quote"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>WhatsApp a photo</a>
+      <a class="btn wa" href="#quote"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>WhatsApp a photo</a>
     </div>
     <div class="facts">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>Price agreed before we start</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>Same-week appointments</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>Tidy, and we clean up</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>We tidy up after</span>
     </div>
   </div>
   <div>
-    <div class="phone" aria-label="Example of the automatic text a customer gets after a missed call"><div class="screen">
+    <div class="phone" aria-label="What a customer gets if they ring while we're on a job"><div class="screen">
       <div class="sbar"><b>Northvale Heating</b><small>Text message</small></div>
-      <div class="chat">
-        <div class="sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="m16 3 5 5m0-5-5 5"/></svg>Missed call · 08:14</div>
-        <div class="bub me b1">Sorry I missed you, I'm on a job. What's the problem, what's your postcode, and how urgent is it?<small>08:14</small></div>
-        <div class="bub them b2">Boiler's showing F28 and no hot water. M20. Today if poss, got a newborn<small>08:16</small></div>
-        <div class="bub me b3">Thanks Sarah, got that. I'll ring you at 10 when I'm off this job, and can be with you this afternoon.<small>08:21</small></div>
-        <div class="bub them b4">Amazing, thank you 🙏<small>08:22</small></div>
-      </div>
+      <div class="chat" id="hchat"></div>
     </div></div>
-    <p class="phonecap">What a customer gets if you ring while we're on a job.</p>
+    <p class="phonecap">What you get if you ring while we're on a job.</p>
   </div>
 </div></div>
 
-<div class="strip"><div class="w"><p>Smell gas? Leave the property and call the National Gas Emergency Service.</p><a href="tel:0800111999">0800 111 999</a></div></div>
+<div class="strip" aria-label="Gas emergency number"><div>
+  <span>Smell gas? Leave the property and call <a href="tel:0800111999">0800 111 999</a></span><span>Boiler services from £85</span><span>Landlord certificates booked around your tenants</span><span>Missed calls get a text back in seconds</span>
+  <span>Smell gas? Leave the property and call <a href="tel:0800111999">0800 111 999</a></span><span>Boiler services from £85</span><span>Landlord certificates booked around your tenants</span><span>Missed calls get a text back in seconds</span>
+</div></div>
 
-<section id="services"><div class="w">
-  <h2>What we do</h2>
-  <p class="intro">Most jobs are one visit. If it needs a part, we'll tell you the price and how long before ordering anything.</p>
-  <div class="svc">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg><span><h3>Boiler repairs</h3><p>No heat or hot water, error codes, pressure dropping. <em>Most fixed on the first visit.</em></p></span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 8-8"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg><span><h3>Boiler servicing</h3><p>The yearly check that keeps it safe and your warranty valid. We'll remind you next year.</p></span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-6 8 6v12z"/><path d="M9 21v-6h6v6"/><path d="M15 9h.01"/></svg><span><h3>Landlord gas safety</h3><p>CP12 certificates, booked around your tenants, with a reminder before the next one's due.</p></span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h7a3 3 0 0 1 3 3v9"/><path d="M3 5v8"/><path d="M17 15c1.5 1.8 2.3 3 2.3 4a2.3 2.3 0 0 1-4.6 0c0-1 .8-2.2 2.3-4Z"/></svg><span><h3>Leaks and burst pipes</h3><p>Find it, fix it and make good. If it's pouring, ring rather than filling in the form.</p></span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M11 6v12M15 6v12M19 6v12"/></svg><span><h3>Radiators and heating</h3><p>Cold spots, noisy pipes, power flushes, new radiators and valves.</p></span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 13V6a2 2 0 0 1 4 0"/><path d="M8 20l-1 2M16 20l1 2"/></svg><span><h3>Bathrooms and taps</h3><p>Dripping taps, toilets, showers, through to a full bathroom fit.</p></span></div>
+<section id="fix"><div class="w fixer">
+  <div class="rv">
+    <h2>What's wrong?</h2>
+    <p class="intro">Tap what's happening and see what it usually is, roughly what it costs, and how fast we can come.</p>
+    <div class="probs" id="probs">
+      <button type="button" data-k="0" aria-pressed="true">No heating<small>Radiators cold</small></button>
+      <button type="button" data-k="1" aria-pressed="false">No hot water<small>Taps run cold</small></button>
+      <button type="button" data-k="2" aria-pressed="false">Leak<small>Dripping or pouring</small></button>
+      <button type="button" data-k="3" aria-pressed="false">Boiler error code<small>Lights flashing</small></button>
+      <button type="button" data-k="4" aria-pressed="false">Noisy pipes<small>Banging or gurgling</small></button>
+      <button type="button" data-k="5" aria-pressed="false">Need a certificate<small>Landlord gas safety</small></button>
+    </div>
   </div>
+  <div class="ans rv" id="ans" aria-live="polite"></div>
 </div></section>
 
-<section class="alt"><div class="w">
-  <h2>How it works</h2>
-  <p class="intro">No chasing us for a callback.</p>
-  <ol class="steps">
+<section id="services" class="alt" style="padding-bottom:90px">
+  <div class="w"><div class="shead rv"><div><h2>What we do</h2><p class="intro">Most jobs are one visit. If it needs a part, you'll know the price and how long before we order anything.</p><p class="hint">Swipe for more <span>&rarr;</span></p></div>
+    <div class="arrs"><button type="button" id="sp" aria-label="Previous">&larr;</button><button type="button" id="sn" aria-label="Next">&rarr;</button></div></div></div>
+  <div class="track" id="trk">
+    <div class="svc hot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10171c" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></div><h3>Boiler repairs</h3><p>No heat or hot water, error codes, pressure dropping. Most fixed on the first visit.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 1 0 8-8"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg></div><h3>Boiler servicing</h3><p>The yearly check that keeps it safe and your warranty valid. We'll remind you next year.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V9l8-6 8 6v12z"/><path d="M9 21v-6h6v6"/></svg></div><h3>Landlord gas safety</h3><p>CP12 certificates booked around your tenants, with a reminder before the next one's due.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h7a3 3 0 0 1 3 3v9"/><path d="M3 5v8"/><path d="M17 15c1.5 1.8 2.3 3 2.3 4a2.3 2.3 0 0 1-4.6 0c0-1 .8-2.2 2.3-4Z"/></svg></div><h3>Leaks and burst pipes</h3><p>Find it, fix it and make good. If it's pouring, ring rather than using the form.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M11 6v12M15 6v12M19 6v12"/></svg></div><h3>Radiators and heating</h3><p>Cold spots, noisy pipes, power flushes, new radiators and valves.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 13h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 13V6a2 2 0 0 1 4 0"/></svg></div><h3>Bathrooms and taps</h3><p>Dripping taps, toilets and showers, through to a full bathroom fit.</p></div>
+  </div>
+</section>
+
+<section><div class="w">
+  <h2 class="rv">How it works</h2>
+  <ol class="steps rv">
     <li><h3>Send us the problem</h3><p>Call, WhatsApp a photo, or use the quote form. If we're on a job, you'll get a text within seconds.</p></li>
-    <li><h3>Get a fixed price</h3><p>We'll ring you back the same day with a price and a time slot. You only say yes if it works for you.</p></li>
+    <li><h3>Get a fixed price</h3><p>We ring back the same day with a price and a time slot. You only say yes if it works for you.</p></li>
     <li><h3>We fix it and tidy up</h3><p>On time, dust sheets down, and we leave it how we found it. You pay when it's done.</p></li>
   </ol>
 </div></section>
 
-<section id="prices"><div class="w split">
-  <div>
-    <h2>Typical prices</h2>
-    <p class="intro" style="margin-bottom:0">So you know roughly what to expect before you call. You'll always get a fixed price before we start.</p>
-  </div>
-  <div>
-    <table class="prices">
-      <tr><td>Boiler service</td><td>from £85</td></tr>
-      <tr><td>Landlord gas safety certificate</td><td>from £65</td></tr>
-      <tr><td>Boiler repair call-out, first hour</td><td>from £95</td></tr>
-      <tr><td>Replace a radiator valve</td><td>from £70</td></tr>
-      <tr><td>Fix a dripping tap</td><td>from £60</td></tr>
-    </table>
-    <p class="pnote">Example prices for this demo site. A real client's site shows their own prices, or leaves this section out.</p>
-  </div>
-</div></section>
-
-
-<section id="book"><div class="w split">
-  <div>
-    <h2>Book a routine job online</h2>
-    <p class="intro" style="margin-bottom:0">Boiler services, landlord gas safety certificates and electrical checks can be booked straight into our diary, any time of day. You'll get a confirmation and a reminder text. Anything else, use the quote form and we'll call you back.</p>
-    <p class="pnote">Demo for this example site: nothing is booked. A real client's site shows their own diary, on the days they choose.</p>
-  </div>
-  <div class="bk" aria-label="Booking demo">
-    <div><span class="l">Job</span><div class="chips" data-g="job"><button type="button">Boiler service</button><button type="button">Gas safety certificate</button><button type="button">Electrical check</button></div></div>
+<section id="book" class="alt"><div class="w two-col">
+  <div class="rv"><h2>Book a routine job online</h2><p class="intro">Boiler services and landlord gas safety certificates go straight into our diary, any time of day. You'll get a confirmation and a reminder text. Anything else, use the quote form and we'll ring you back.</p><p class="pnote">Demo: nothing is really booked. A real client's site shows their own diary, on the days they choose.</p></div>
+  <div class="bk rv" aria-label="Booking demo">
+    <div><span class="l">Job</span><div class="chips" data-g="job"><button type="button">Boiler service</button><button type="button">Gas safety certificate</button></div></div>
     <div><span class="l">Day</span><div class="chips" data-g="day" id="bkdays"></div></div>
     <div><span class="l">Time</span><div class="chips" data-g="time"><button type="button">8:00 to 10:00</button><button type="button">10:00 to 12:00</button><button type="button">13:00 to 15:00</button></div></div>
     <div class="row2"><input placeholder="Your name" aria-label="Your name"><input placeholder="Postcode" aria-label="Postcode"></div>
-    <button type="button" class="go" id="bkgo" disabled>Book this slot</button>
+    <button type="button" class="btn vis go" id="bkgo" disabled>Book this slot</button>
     <div class="done" id="bkdone" role="status"></div>
   </div>
 </div></section>
 
-<section id="areas" class="alt"><div class="w split">
-  <div>
-    <h2>Areas we cover</h2>
-    <p class="intro" style="margin-bottom:0">Based in South Manchester. Not sure if we cover you? Send your postcode and we'll tell you straight away.</p>
-  </div>
-  <div class="areas"><span>Didsbury</span><span>Chorlton</span><span>Withington</span><span>Fallowfield</span><span>Levenshulme</span><span>Burnage</span><span>Heaton Moor</span><span>Stockport</span><span>Sale</span><span>Wythenshawe</span><span>Northenden</span><span>Gatley</span></div>
+<section id="areas"><div class="w two-col">
+  <div class="rv"><h2>Do we cover you?</h2><p class="intro">Based in South Manchester. Type your postcode to check.</p>
+    <form class="pc" id="pcf" style="all:unset;display:flex;gap:10px;margin:26px 0 14px;max-width:420px"><input id="pcin" placeholder="e.g. M20 2AB" aria-label="Your postcode" maxlength="8" style="flex:1;padding:15px 16px;border-radius:14px;border:1.5px solid #dfe4e6;font-size:17px;text-transform:uppercase;outline:0"><button class="btn dark" type="submit">Check</button></form>
+    <div class="pcres" id="pcres" aria-live="polite"></div></div>
+  <div class="map rv" aria-hidden="true"><div class="rad"></div><div class="hq"></div>
+    <span data-p="M20" style="left:52%;top:42%">Didsbury</span><span data-p="M21" style="left:30%;top:36%">Chorlton</span><span data-p="M14" style="left:54%;top:24%">Fallowfield</span><span data-p="M19" style="left:74%;top:30%">Levenshulme</span><span data-p="SK4" style="left:78%;top:52%">Heaton Moor</span><span data-p="SK1" style="left:82%;top:68%">Stockport</span><span data-p="M33" style="left:24%;top:60%">Sale</span><span data-p="M22" style="left:46%;top:72%">Wythenshawe</span><span data-p="SK8" style="left:64%;top:80%">Gatley</span></div>
 </div></section>
 
-<section><div class="w">
-  <h2>Reviews and accreditations</h2>
-  <p class="intro">On a real client's site, these spaces show their genuine details. We never write reviews or add badges a firm doesn't hold.</p>
-  <div class="ph">
-    <div><div class="stars">★★★★★</div><b>Your Google reviews</b>Pulled live from your Google profile, with your real star rating and review count.</div>
+<section class="alt"><div class="w">
+  <h2 class="rv">Reviews and accreditations</h2>
+  <p class="intro rv">On a real client's site, these spaces show their genuine details. We never write reviews or add badges a firm doesn't hold.</p>
+  <div class="ph rv">
+    <div><div class="stars">★★★★★</div><b>Your Google reviews</b>Pulled from your Google profile, with your real star rating and review count.</div>
     <div><b>Your accreditations</b>Gas Safe, NICEIC and the like, only the ones you hold, checked on the public registers.</div>
     <div><b>Photos of your work</b>Before and afters from your phone, Google profile or Facebook, with your OK.</div>
   </div>
 </div></section>
 
-<section id="quote" class="alt"><div class="w quote">
-  <div>
+<section id="quote"><div class="w quote">
+  <div class="rv">
     <h2>Get a fixed-price quote</h2>
     <p class="intro">Tell us what's going on. A photo helps us price it properly, and we'll ring you back the same day.</p>
     <ul class="ticks">
@@ -294,8 +343,9 @@ footer a{color:#fff}
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5 9-10"/></svg>Goes straight to the engineer's phone</li>
     </ul>
   </div>
-  <form id="qf" onsubmit="event.preventDefault();this.querySelector('.fields').style.display='none';this.querySelector('.done').style.display='block'">
-    <div class="fields">
+  <form id="qf" class="rv" novalidate>
+    <div class="prog" aria-hidden="true"><i id="qprog"></i></div>
+    <div id="qfields">
       <div class="two">
         <div class="f"><label for="qn">Your name</label><input id="qn" autocomplete="name" required></div>
         <div class="f"><label for="qp">Phone</label><input id="qp" type="tel" autocomplete="tel" required></div>
@@ -304,50 +354,98 @@ footer a{color:#fff}
         <div class="f"><label for="qc">Postcode</label><input id="qc" autocomplete="postal-code" required></div>
         <div class="f"><label for="qs">What do you need?</label><select id="qs" required><option value="">Choose one</option><option>Boiler repair</option><option>Boiler service</option><option>Gas safety certificate</option><option>Leak or burst pipe</option><option>Radiators or heating</option><option>Bathroom or taps</option><option>Something else</option></select></div>
       </div>
-      <div class="f"><label>How urgent is it?</label>
-        <div class="urg">
-          <label><input type="radio" name="u" checked><span>Today</span></label>
-          <label><input type="radio" name="u"><span>This week</span></label>
-          <label><input type="radio" name="u"><span>No rush</span></label>
-        </div>
-      </div>
+      <div class="f"><label>How urgent is it?</label><div class="urg"><label><input type="radio" name="u" checked><span>Today</span></label><label><input type="radio" name="u"><span>This week</span></label><label><input type="radio" name="u"><span>No rush</span></label></div></div>
       <div class="f"><label for="qd">What's going on? <span>(optional)</span></label><textarea id="qd" placeholder="e.g. boiler showing F28, no hot water since this morning"></textarea></div>
-      <div class="f"><label for="qi">Add a photo <span>(optional)</span></label><input id="qi" type="file" accept="image/*"></div>
+      <div class="f"><label>Add a photo <span>(optional)</span></label><div class="drop" id="drop"><input type="file" accept="image/*" aria-label="Add a photo"><span id="dropt">Tap to add a photo of the problem</span></div></div>
       <button class="btn vis" type="submit">Send my request</button>
       <div class="gas"><b>!</b><span>Smell gas? Don't use this form. Leave the property and call 0800 111 999.</span></div>
     </div>
-    <div class="done"><h3>Request sent</h3><p style="color:var(--steel)">On a real site this goes straight to the owner's phone. This is an example, so nothing was sent.</p></div>
+    <div class="sent" id="qsent"><h3>Request sent</h3><p style="color:var(--steel)">On a real site this goes straight to the owner's phone. This is an example, so nothing was sent.</p></div>
   </form>
 </div></section>
 
-<section><div class="w" style="max-width:820px">
-  <h2>Questions people ask</h2>
+<section class="alt"><div class="w" style="max-width:820px">
+  <h2 class="rv">Questions people ask</h2>
+  <div class="rv">
   <details><summary>Do you charge to come out and look?</summary><p>We'll give you a price over the phone where we can. If we need to see it, the call-out is agreed before we come.</p></details>
   <details><summary>Can you come today?</summary><p>For no heating, no hot water or a leak, we'll try to get to you the same day. Call rather than using the form.</p></details>
+  <details><summary>What happens if you don't pick up?</summary><p>We're probably on a job. You'll get a text straight back asking what you need, and we'll ring you as soon as we're free.</p></details>
   <details><summary>Do you do landlord certificates for several properties?</summary><p>Yes. Send the addresses and we'll book them together and remind you before they're due next year.</p></details>
   <details><summary>How do I pay?</summary><p>Card or bank transfer once the job's done. You get a written invoice for your records.</p></details>
+  </div>
 </div></section>
+
+<div class="big"><div class="w rv">
+  <h2 class="x">Cold house? <span>Ring us.</span></h2>
+  <p>And if we're on a job, you'll hear back in seconds.</p>
+  <a class="btn vis" href="tel:01614960123" style="font-size:19px;padding:18px 30px">Call 0161 496 0123</a>
+</div></div>
 
 <footer><div class="w">
   <div><h4>Northvale Heating &amp; Plumbing</h4>Gas, heating and plumbing in South Manchester. Example business for an <a href="../">Answered</a> demo.</div>
   <div><h4>Contact</h4><a href="tel:01614960123">0161 496 0123</a><br>Mon to Sat, 7am to 7pm</div>
   <div><h4>Gas emergency</h4><a href="tel:0800111999">0800 111 999</a><br>National Gas Emergency Service, 24 hours</div>
-  <p class="fine">This is a made-up example. The phone number is from the range Ofcom keeps for drama and won't connect. Website and call handling by <a href="../">Answered</a>.</p>
+  <p class="fine">This is a made-up example. The phone number is from the range Ofcom keeps for drama and won't connect. Prices are example prices. Website and call handling by <a href="../">Answered</a>.</p>
 </div></footer>
 
-<div class="dock"><a class="btn vis" href="tel:01614960123">Call</a><a class="btn wa" href="#quote">WhatsApp</a><a class="btn" style="background:var(--ink);color:#fff" href="#quote">Quote</a></div>
+<div class="dock"><a class="btn vis" href="tel:01614960123">Call</a><a class="btn wa" href="#quote">WhatsApp</a><a class="btn dark" href="#quote">Quote</a></div>
+
 <script>
 (function(){
-  var d=document.getElementById('bkdays'), t=new Date(), n=0, sel={};
-  while(n<5){ t.setDate(t.getDate()+1); var w=t.getDay(); if(w===0||w===6) continue;
-    var b=document.createElement('button'); b.type='button'; b.textContent=t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); d.appendChild(b); n++; }
-  var go=document.getElementById('bkgo'), done=document.getElementById('bkdone');
-  document.querySelectorAll('#book .chips').forEach(function(g){
-    g.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed','false');
-      b.addEventListener('click',function(){ g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); sel[g.dataset.g]=b.textContent; go.disabled=!(sel.job&&sel.day&&sel.time); });
-    });
-  });
-  go.addEventListener('click',function(){ done.textContent='Booked: '+sel.job+', '+sel.day+', '+sel.time+'. A confirmation text is on its way (demo only, nothing was booked).'; done.style.display='block'; });
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=function(s){return document.querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+/* header glass */
+var hd=$('#hd');function hu(){hd.classList.toggle('solid',scrollY>40)}addEventListener('scroll',hu,{passive:true});hu();
+/* hero headline in */
+requestAnimationFrame(function(){$('#hero').classList.add('on')});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(function(el){io.observe(el)});
+/* hero chat loop */
+var hc=$('#hchat'),T=[];
+function later(f,ms){T.push(setTimeout(f,RM?0:ms))}
+function add(h,c){var d=document.createElement('div');d.className=c;d.innerHTML=h;hc.appendChild(d);return d}
+function run(){hc.innerHTML='';add('<b>Missed call</b> · 08:14','sys');var t=add('<i></i><i></i><i></i>','dots');
+ later(function(){t.remove();add("Sorry I missed you, I'm on a job. What's the problem, what's your postcode, and how urgent is it?<small>08:14</small>",'bub me')},1400);
+ later(function(){add("Boiler's showing F28 and no hot water. M20. Today if poss, got a newborn<small>08:16</small>",'bub them')},3200);
+ later(function(){add("Thanks Sarah, got that. I'll ring at 10 when I'm off this job, and can be with you this afternoon.<small>08:21</small>",'bub me')},5000);
+ later(function(){add('Amazing, thank you 🙏<small>08:22</small>','bub them')},6600);
+ if(!RM)later(run,11000)}
+run();
+/* what's wrong */
+var P=[{k:'Usually: pump, valve or pressure',h:'Radiators cold?',p:"Often the boiler's lost pressure, a valve's stuck or the pump has failed. Most are fixed on the first visit.",li:['Check the pressure gauge reads 1 to 1.5 bar','Bleed radiators if just the tops are cold','Ring if the boiler shows an error'],f:'£95',fs:'call-out, first hour',w:'Same day where we can'},
+{k:'Usually: diverter valve or boiler fault',h:'Taps running cold?',p:"If the heating works but hot water doesn't, it's often the diverter valve. If neither works, it's the boiler.",li:['Check the boiler display for a code','Check the timer and hot water setting','Send us a photo of the display'],f:'£95',fs:'call-out, first hour',w:'Same day where we can'},
+{k:'Usually: pipe joint, valve or seal',h:'Leak?',p:"If it's pouring, turn off the stopcock (usually under the kitchen sink) and ring us. Drips can usually wait a day.",li:['Turn off the stopcock if water is flowing','Put a bowl under drips','Keep water away from electrics'],f:'£95',fs:'call-out, first hour',w:'Pouring: ring now'},
+{k:'Usually: pressure, ignition or a sensor',h:'Boiler showing a code?',p:"Codes tell us a lot before we arrive. Send a photo of the display and the make, and we can usually say what it is.",li:['Note the code and the boiler make','Try one reset, not repeatedly','WhatsApp us a photo'],f:'£95',fs:'call-out, first hour',w:'Same day where we can'},
+{k:'Usually: air, sludge or loose pipes',h:'Noisy pipes?',p:"Banging and gurgling is usually air or sludge in the system. A bleed or a power flush normally sorts it.",li:['Bleed the radiators','Check the pressure after bleeding','Book a visit if it keeps happening'],f:'£70',fs:'from, depending on the fix',w:'This week'},
+{k:'Landlords',h:'Gas safety certificate?',p:"The yearly CP12 for rented homes. We book around your tenants and remind you before the next one is due.",li:['Book straight from this page','Several properties booked together','Certificate emailed the same day'],f:'£65',fs:'per certificate',w:'Book online below'}];
+var ans=$('#ans');
+function show(i){var d=P[i];ans.innerHTML='<div class="swap"><div class="k">'+d.k+'</div><h3>'+d.h+'</h3><p>'+d.p+'</p><ul>'+d.li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="from"><b>'+d.f+'</b><small>'+d.fs+' · '+d.w+'</small></div><a class="btn vis" href="'+(i===5?'#book':'#quote')+'">'+(i===5?'Book a certificate':'Get a fixed price')+'</a><p class="pnote" style="color:#8f9ba2">Example prices for this demo site.</p></div>'}
+$$('#probs button').forEach(function(b){b.addEventListener('click',function(){$$('#probs button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');show(+b.dataset.k)})});
+show(0);
+/* services carousel */
+var trk=$('#trk'),sp=$('#sp'),sn=$('#sn');
+function step(){return trk.children[0].offsetWidth+16}
+sp.addEventListener('click',function(){trk.scrollBy({left:-step(),behavior:'smooth'})});sn.addEventListener('click',function(){trk.scrollBy({left:step(),behavior:'smooth'})});
+function arr(){sp.disabled=trk.scrollLeft<4;sn.disabled=trk.scrollLeft+trk.clientWidth>=trk.scrollWidth-4}trk.addEventListener('scroll',arr,{passive:true});arr();
+/* booking */
+var d=$('#bkdays'),t=new Date(),n=0,sel={};
+while(n<5){t.setDate(t.getDate()+1);var w=t.getDay();if(w===0)continue;var b=document.createElement('button');b.type='button';b.textContent=t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});d.appendChild(b);n++}
+var go=$('#bkgo'),done=$('#bkdone');
+$$('#book .chips').forEach(function(g){$$('button',g).forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){$$('button',g).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel[g.dataset.g]=b.textContent;go.disabled=!(sel.job&&sel.day&&sel.time)})})});
+go.addEventListener('click',function(){done.textContent='Booked: '+sel.job+', '+sel.day+', '+sel.time+'. A confirmation text is on its way (demo only, nothing was booked).';done.style.display='block'});
+/* postcode check */
+var COV=['M14','M19','M20','M21','M22','M33','SK1','SK2','SK3','SK4','SK8','M16','M23','M90'];
+$('#pcf').addEventListener('submit',function(e){e.preventDefault();var v=$('#pcin').value.toUpperCase().replace(/\s+/g,' ').trim(),o=v.split(' ')[0],r=$('#pcres');
+ $$('.map span').forEach(function(s){s.classList.toggle('hit',s.dataset.p===o)});
+ if(!o){r.className='pcres';r.textContent='';return}
+ if(COV.indexOf(o)>-1){r.className='pcres y';r.textContent='Yes, we cover '+o+'. Same-week appointments.'}
+ else{r.className='pcres n';r.textContent="That's outside our usual area, but send a quote request and we'll tell you straight away."}});
+/* quote form */
+var qf=$('#qf'),req=$$('#qf [required]'),pr=$('#qprog');
+function prog(){var k=req.filter(function(x){return x.value.trim()}).length;pr.style.width=(k/req.length*100)+'%'}
+req.forEach(function(x){x.addEventListener('input',prog);x.addEventListener('change',prog)});
+var dr=$('#drop'),di=$('#drop input');di.addEventListener('change',function(){if(di.files[0]){dr.classList.add('has');$('#dropt').textContent='Added: '+di.files[0].name}});
+qf.addEventListener('submit',function(e){e.preventDefault();var bad=req.filter(function(x){return !x.value.trim()});if(bad.length){bad[0].focus();return}$('#qfields').style.display='none';$('#qsent').style.display='block';pr.style.width='100%'});
 })();
 </script>
 </body>
